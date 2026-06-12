@@ -8,12 +8,13 @@ counts features, and runs downstream R-based analyses.
 
 The workflow expects the following tools to be available on `PATH`:
 
-- `curl`
-- `tar`
-- `hisat2`
-- `samtools`
-- `featureCounts`
-- `Rscript`
+```bash
+pixi add -c conda-forge -c bioconda curl tar hisat2 samtools subread r-base
+```
+
+The `featureCounts` executable is provided by `subread`, and the workflow also
+expects standard shell utilities such as `bash`, `make`, and `awk` to be
+available in the environment.
 
 The default targets assume the repository layout already present in this folder,
 including `refs/`, `reads/`, `bam/`, and `csv/`.

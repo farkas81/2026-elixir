@@ -34,6 +34,26 @@ Typical tasks covered across the repo include:
 Work inside WSL or another POSIX-like environment. The examples assume the tool
 chain for each exercise is already installed on `PATH`.
 
+## Requirements
+
+If you want a reproducible local environment with Pixi, you can install the
+workflow dependencies with commands like these:
+
+### Ebola surveillance workflow
+
+```bash
+pixi add -c conda-forge -c bioconda make wget gzip bwa samtools bedtools bcftools sra-tools
+```
+
+### RNA-seq workflow
+
+```bash
+pixi add -c conda-forge -c bioconda curl tar hisat2 samtools subread r-base
+```
+
+The workflows also expect standard Unix shell utilities such as `bash`,
+`make`, and `awk` to be available in the environment.
+
 For a quick overview of a workflow, open the module folder and run:
 
 ```bash

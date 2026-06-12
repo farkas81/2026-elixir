@@ -9,14 +9,13 @@ paired-end reads from SRA, aligns them with `bwa`, calls variants with
 
 The workflow expects these tools to be available on `PATH`:
 
-- `make`
-- `wget`
-- `gunzip`
-- `fastq-dump` from the SRA Toolkit
-- `bwa`
-- `samtools`
-- `bedtools`
-- `bcftools`
+```bash
+pixi add -c conda-forge -c bioconda make wget gzip bwa samtools bedtools bcftools sra-tools
+```
+
+The `fastq-dump` command is provided by `sra-tools`, and the workflow also
+expects standard shell utilities such as `bash` and `awk` to be available in
+the environment.
 
 Running inside WSL or another POSIX-like shell is recommended.
 

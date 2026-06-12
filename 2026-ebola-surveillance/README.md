@@ -7,7 +7,13 @@ paired-end reads from SRA, aligns them with `bwa`, calls variants with
 
 ## Requirements
 
-The workflow expects these tools to be available on `PATH`:
+Activate the course environment before installing or running the workflow:
+
+```bash
+pixi shell -e bioinfo
+```
+
+Install the workflow tools with:
 
 ```bash
 pixi add -c conda-forge -c bioconda make wget gzip bwa samtools bedtools bcftools sra-tools

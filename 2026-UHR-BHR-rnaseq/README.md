@@ -6,7 +6,14 @@ counts features, and runs downstream R-based analyses.
 
 ## Requirements
 
-The workflow expects the following tools to be available on `PATH`:
+Start in the core bioinformatics environment before installing or running the
+workflow:
+
+```bash
+pixi shell -e bioinfo
+```
+
+Install the workflow tools with:
 
 ```bash
 pixi add -c conda-forge -c bioconda curl tar hisat2 samtools subread r-base
@@ -15,6 +22,12 @@ pixi add -c conda-forge -c bioconda curl tar hisat2 samtools subread r-base
 The `featureCounts` executable is provided by `subread`, and the workflow also
 expects standard shell utilities such as `bash`, `make`, and `awk` to be
 available in the environment.
+
+When you reach the `edger`, `pca`, or `heatmap` targets, switch to:
+
+```bash
+pixi shell -e stats
+```
 
 The default targets assume the repository layout already present in this folder,
 including `refs/`, `reads/`, `bam/`, and `csv/`.

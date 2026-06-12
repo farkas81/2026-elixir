@@ -34,6 +34,26 @@ Typical tasks covered across the repo include:
 Work inside WSL or another POSIX-like environment. The examples assume the tool
 chain for each exercise is already installed on `PATH`.
 
+## Environments
+
+The course uses two Pixi environments:
+
+- `bioinfo` for the core genomics workflows
+- `stats` for the downstream statistical and R-based analysis steps
+
+Use `bioinfo` first for the workflow setup and the bioinformatics targets:
+
+```bash
+pixi shell -e bioinfo
+```
+
+For the RNA-seq workflow, switch to `stats` when you reach the downstream
+analysis targets such as `edger`, `pca`, and `heatmap`:
+
+```bash
+pixi shell -e stats
+```
+
 ## Requirements
 
 If you want a reproducible local environment with Pixi, you can install the
